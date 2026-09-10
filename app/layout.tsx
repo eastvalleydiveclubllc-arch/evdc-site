@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Fraunces } from "next/font/google";
+import { SITE_URL } from "@/lib/site-url";
 import "./globals.css";
 
 const geist = Geist({
@@ -15,12 +16,8 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
-  // Netlify sets URL to the project's primary domain at build time, so this
-  // corrects itself the moment the real domain is bought and set as primary —
-  // no code change needed at launch.
-  metadataBase: new URL(
-    process.env.URL ?? "https://eastvalleydiveclub.netlify.app",
-  ),
+  // Shared with robots.txt and sitemap.xml — see lib/site-url.ts.
+  metadataBase: new URL(SITE_URL),
   title: "East Valley Dive Club — Mesa, Arizona",
   description:
     "Year-round springboard diving club in Mesa, Arizona. Rec classes and competition team. AAU and USA Diving sanctioned.",

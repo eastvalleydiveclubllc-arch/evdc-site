@@ -42,6 +42,12 @@ All site copy lives in **`lib/content.ts`**. Edit that one file to change any
 wording on the site; the components read from it. Images still needed are
 listed in `IMAGE_SLOTS.md`.
 
+`robots.txt` and `sitemap.xml` are generated at build time from
+`app/robots.ts` and `app/sitemap.ts` (added 2026-09-09). The sitemap lists the
+homepage only; `/coach-publish/` is noindex and is deliberately neither listed
+nor disallowed. All three share the origin in `lib/site-url.ts`, which Netlify
+fills from its `URL` build variable.
+
 ### Parent reviews
 
 The Reviews section has a "Leave a review" form backed by **Netlify Forms**
