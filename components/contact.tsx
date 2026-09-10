@@ -1,7 +1,7 @@
 import { contact, site } from "@/lib/content";
 
 export function Contact() {
-  const mailto = `mailto:${site.email}?subject=East%20Valley%20Dive%20Club%20—%20Question`;
+  const mailto = `mailto:${site.email}?subject=${encodeURIComponent(contact.emailSubject)}`;
 
   return (
     <section id="contact" className="relative bg-ink py-28 sm:py-40">
@@ -28,7 +28,7 @@ export function Contact() {
             href={site.phoneHref}
             className="inline-flex items-center gap-2 rounded-full border border-white/20 hover:border-white/50 hover:bg-white/5 text-bone px-8 py-4 text-base font-medium tracking-wide transition-colors"
           >
-            Call or text
+            {contact.phoneLabel}
           </a>
           <a
             href={site.instagram}

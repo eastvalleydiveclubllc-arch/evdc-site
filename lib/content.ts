@@ -8,6 +8,14 @@ export const REGISTRATION_URL =
 export const PARENT_PORTAL_URL =
   "https://app.jackrabbitclass.com/jr4.0/ParentPortal/Login?orgId=558510";
 
+// Free-trial front door (Laura, 2026-09-07). The top-right nav button used to
+// open JackRabbit registration; families who hit the card-on-file step before
+// their trial class were bailing ("freak out cause they have to enter a CC").
+// It now lands on the Contact section, where her cell and email are. The
+// registration and parent-portal links live on in the Join section and the
+// footer for families who are past the trial.
+export const freeTrial = { label: "Free trial", href: "#contact" } as const;
+
 export const site = {
   name: "East Valley Dive Club",
   shortName: "EVDC",
@@ -30,8 +38,10 @@ export const hero = {
     post: "higher.",
   },
   sub: "Year-round springboard diving in Mesa. Rec classes & Competition Team.",
-  ctaPrimary: { label: "Join the Club", href: "#join" },
-  ctaSecondary: { label: "See Programs", href: "#programs" },
+  // One button, per Laura (2026-09-07): "Join the Club" is gone and the free
+  // trial moved up to the nav pill (see `freeTrial`). As the hero's only
+  // action it takes the filled style.
+  cta: { label: "See Programs", href: "#programs" },
 } as const;
 
 export const about = {
@@ -303,8 +313,10 @@ export const join = {
     {
       n: "01",
       name: "Free trial class",
+      // Reworded 2026-09-07: Laura wants trials scheduled through her cell or
+      // email first, not walk-ins. Not her wording — on the ask-Laura list.
       blurb:
-        "Show up, meet a coach, get in the water. Free, no commitment. Dress code: swimsuit + towel.",
+        "Text or email Coach Laura to pick a day, then come meet a coach and get in the water. Free, no commitment. Dress code: swimsuit + towel.",
     },
     {
       n: "02",
@@ -323,11 +335,16 @@ export const join = {
   ctaSecondary: { label: "Parent portal login", href: PARENT_PORTAL_URL },
 } as const;
 
+// The Contact section doubles as the free-trial page (Laura, 2026-09-07): the
+// nav's "Free trial" pill lands here. This copy is written here, not by her —
+// on the ask-Laura list.
 export const contact = {
-  eyebrow: "Contact",
-  title: "Questions?\nCoaches answer their own email.",
-  sub: "Tap below — a coach will get back to you.",
+  eyebrow: "Free Trial",
+  title: "Your first class\nis free.",
+  sub: "Text or email Coach Laura to pick a day. Questions welcome too — coaches answer their own email.",
   emailLabel: "Email the club",
+  phoneLabel: "Call or text",
+  emailSubject: "Free trial class",
 } as const;
 
 /** One slide in the photo slideshow. */

@@ -73,19 +73,13 @@ export function Hero() {
         </p>
         <div className="fade-up fade-up-4 mt-10 flex flex-col sm:flex-row gap-4">
           <a
-            href={hero.ctaPrimary.href}
+            href={hero.cta.href}
             className="group inline-flex items-center justify-center gap-2 rounded-full bg-crimson hover:bg-crimson-deep text-bone px-7 py-3.5 text-sm font-medium tracking-wide transition-colors"
           >
-            {hero.ctaPrimary.label}
+            {hero.cta.label}
             <span className="transition-transform group-hover:translate-x-1" aria-hidden>
               →
             </span>
-          </a>
-          <a
-            href={hero.ctaSecondary.href}
-            className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 hover:border-white/50 hover:bg-white/5 text-bone px-7 py-3.5 text-sm font-medium tracking-wide transition-colors"
-          >
-            {hero.ctaSecondary.label}
           </a>
         </div>
       </div>

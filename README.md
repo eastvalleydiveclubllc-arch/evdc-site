@@ -103,7 +103,11 @@ some content is deliberately unfinished and some is unverified:
   2026-08-21). Headshots are still inbound, and Kainoa is the one coach whose
   title we don't have — his `role` is deliberately empty until Laura says.
 - No pricing or practice schedule anywhere on the site (real phone + email added 2026-08-12).
-- Registration + parent portal now link to JackRabbit (added 2026-08-12); contact email/phone are real.
+- Registration + parent portal link to JackRabbit (added 2026-08-12) from the
+  Join section and the footer. **The top-right nav button is "Free trial" and
+  lands on the Contact section (2026-09-07)** — it used to open JackRabbit
+  registration, and Laura saw families bail at the card-on-file step before
+  ever coming to a trial class. Don't point it back at JackRabbit.
 - `public/logo.svg` is a stand-in, not the club's actual logo.
 - The About body, the three About stats, and the four program names are
   Laura's own words (2026-08-21). Her prose took three small copyedits
@@ -124,6 +128,13 @@ some content is deliberately unfinished and some is unverified:
   Competition Team card (the crimson top rule stays), and the clause carrying
   her platform fragment — "with travel offsite for platform practices" — is
   written here, not by her.
+- Laura's 2026-09-07 round: "Join the Club" is gone from the hero (her call;
+  "See Programs" is the hero's only button and now takes the filled style),
+  the nav pill is "Free trial" → Contact. Written here, not by her, and on her
+  sign-off list: the Contact section copy ("Your first class is free." / "Text
+  or email Coach Laura to pick a day…"), the email subject "Free trial class",
+  and Join step 01's blurb, which now says to text or email first instead of
+  "Show up".
 
 ## Image credits
 
