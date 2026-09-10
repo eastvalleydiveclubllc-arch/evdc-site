@@ -16,6 +16,11 @@ export const PARENT_PORTAL_URL =
 // footer for families who are past the trial.
 export const freeTrial = { label: "Free trial", href: "#contact" } as const;
 
+// Sits beside it in the nav (Nate, 2026-09-09): existing families still need
+// a JackRabbit button at the top. This is the parent-portal LOGIN, not
+// registration — new families go through the free trial first.
+export const portalLogin = { label: "Login", href: PARENT_PORTAL_URL } as const;
+
 export const site = {
   name: "East Valley Dive Club",
   shortName: "EVDC",

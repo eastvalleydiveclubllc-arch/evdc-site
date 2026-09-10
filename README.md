@@ -113,7 +113,9 @@ some content is deliberately unfinished and some is unverified:
   Join section and the footer. **The top-right nav button is "Free trial" and
   lands on the Contact section (2026-09-07)** — it used to open JackRabbit
   registration, and Laura saw families bail at the card-on-file step before
-  ever coming to a trial class. Don't point it back at JackRabbit.
+  ever coming to a trial class. Don't point it back at JackRabbit. A separate
+  outlined **"Login"** button beside it opens the JackRabbit parent portal for
+  existing families (2026-09-09) — login, never registration.
 - `public/logo.svg` is a stand-in, not the club's actual logo.
 - The About body, the three About stats, and the four program names are
   Laura's own words (2026-08-21). Her prose took three small copyedits
