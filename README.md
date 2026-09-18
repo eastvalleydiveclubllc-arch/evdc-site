@@ -144,10 +144,13 @@ some content is deliberately unfinished and some is unverified:
   "Show up".
 - Laura's 2026-09-18 round, all at her request: the link-preview (OG/share)
   image is the club logo (`og-logo.jpg`, see Image credits); Kainoa Sauls's
-  title is "Coach"; How to Join moved above Reviews (Reviews switched
-  `bg-charcoal` → `bg-ink` so it doesn't run into the charcoal Gallery below
-  it); Angie Patterson's 09-03 review added; and the Path section ("From first
-  dive to Nationals", Regionals → Zones → Nationals) is off the page — in her
+  title is "Coach"; How to Join moved up — first above Reviews, then (her
+  second ask that day) right under the Coaches, with the PoolBand photo strip
+  moved along with it to sit between Join (paper) and Location (bone) so the
+  two light sections don't merge; Reviews switched `bg-charcoal` → `bg-ink`
+  so it doesn't run into the charcoal Gallery below it; Angie Patterson's
+  09-03 review added; and the Path section ("From first dive to Nationals",
+  Regionals → Zones → Nationals) is off the page — in her
   words, "USA diving is redoing things and the AAU meets [don't] do what USA
   does", so a fixed ladder would only confuse families. The Path component and
   its copy are kept, unrendered — see the note on `path` in `lib/content.ts`.
@@ -189,9 +192,9 @@ attribution required); sources kept for the record:
 
 `components/gallery.tsx` crossfades the photos in `gallery.photos`
 (`lib/content.ts`) on a two-second rotation, between the Reviews and Contact
-sections (Join moved above Reviews 2026-09-18). `SLIDE_MS` and `FADE_MS` at the
-top of the component are the only knobs for pace. An empty `photos` array
-renders nothing, so the section is safe to ship dark.
+sections (it followed Join until Join moved up 2026-09-18). `SLIDE_MS` and
+`FADE_MS` at the top of the component are the only knobs for pace. An empty
+`photos` array renders nothing, so the section is safe to ship dark.
 
 **Photos of minors.** Nothing goes in here until Laura confirms media-release
 coverage for that photo or set — this repo is public, so a commit is permanent

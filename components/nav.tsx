@@ -8,8 +8,8 @@ const links = [
   { href: "#about", label: "The Club" },
   { href: "#programs", label: "Programs" },
   { href: "#coach", label: "Coaches" },
-  { href: "#location", label: "Location" },
   { href: "#join", label: "Join" },
+  { href: "#location", label: "Location" },
   { href: "#reviews", label: "Reviews" },
 ];
 

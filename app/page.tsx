@@ -26,11 +26,14 @@ export default function Home() {
         <Coach />
         {/* The Path ("From first dive to Nationals") was here — off the page
             at Laura's request, 2026-09-18. See the note on `path` in
-            lib/content.ts before restoring. */}
-        <Location />
-        <PoolBand />
-        {/* Join sits above Reviews at Laura's request, 2026-09-18. */}
+            lib/content.ts before restoring. If it comes back, it goes below
+            Join — Join stays directly under the coaches (Laura, 2026-09-18). */}
+        {/* Join sits right under the coaches at Laura's request (2026-09-18,
+            her second move that day). PoolBand goes between Join (paper) and
+            Location (bone) so the two light sections don't run together. */}
         <Join />
+        <PoolBand />
+        <Location />
         <Reviews />
         <Gallery />
         <Contact />
