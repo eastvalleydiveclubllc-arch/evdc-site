@@ -26,7 +26,16 @@ export const metadata: Metadata = {
     description:
       "Year-round springboard diving in Mesa, Arizona. Built for the ones who go higher.",
     type: "website",
-    images: ["/images/springboard.jpg"],
+    // The club's logo (Laura, 2026-09-18) — this is the picture on the link
+    // preview card when the site is shared in Messages, Safari, etc.
+    images: [
+      {
+        url: "/images/og-logo.jpg",
+        width: 1200,
+        height: 630,
+        alt: "East Valley Dive Club logo",
+      },
+    ],
   },
 };
 

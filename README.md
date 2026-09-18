@@ -106,8 +106,7 @@ The first version was built before any details were gathered from the club, so
 some content is deliberately unfinished and some is unverified:
 
 - The coach section is live with all six bios (Kainoa Sauls's arrived
-  2026-08-21). Headshots are still inbound, and Kainoa is the one coach whose
-  title we don't have — his `role` is deliberately empty until Laura says.
+  2026-08-21; his title, "Coach", 2026-09-18). Headshots are still inbound.
 - No pricing or practice schedule anywhere on the site (real phone + email added 2026-08-12).
 - Registration + parent portal link to JackRabbit (added 2026-08-12) from the
   Join section and the footer. **The top-right nav button is "Free trial" and
@@ -124,12 +123,10 @@ some content is deliberately unfinished and some is unverified:
   flagged to her, none signed off yet.
 - The unverified April claims "Arizona's top ... club" and "springboard **and
   platform**" were removed sitewide 2026-08-22 (her facility is springboards
-  only: 3x1m + 1x3m, no towers). "Regionals" survives as a step in the Path
-  section on purpose — that's the real USA Diving ladder, not the stat line
-  she edited. **Platform is named once again, on purpose:** Laura said
-  2026-08-24 that the team travels offsite for platform practices, so the
-  Competition Team blurb says so. What was removed was the sitewide *platform
-  positioning*, not this — don't sweep it as drift.
+  only: 3x1m + 1x3m, no towers). **Platform is named once again, on
+  purpose:** Laura said 2026-08-24 that the team travels offsite for platform
+  practices, so the Competition Team blurb says so. What was removed was the
+  sitewide *platform positioning*, not this — don't sweep it as drift.
 - Laura's 2026-08-24 round (also unsigned-off): the hero sub is her wording
   ("Rec classes & Competition Team", "beginner to Nationals" cut — swept from
   the meta description too), the "Flagship program" label is gone from the
@@ -143,12 +140,29 @@ some content is deliberately unfinished and some is unverified:
   or email Coach Laura to pick a day…"), the email subject "Free trial class",
   and Join step 01's blurb, which now says to text or email first instead of
   "Show up".
+- Laura's 2026-09-18 round, all at her request: the link-preview (OG/share)
+  image is the club logo (`og-logo.jpg`, see Image credits); Kainoa Sauls's
+  title is "Coach"; How to Join moved above Reviews (Reviews switched
+  `bg-charcoal` → `bg-ink` so it doesn't run into the charcoal Gallery below
+  it); Angie Patterson's 09-03 review added; and the Path section ("From first
+  dive to Nationals", Regionals → Zones → Nationals) is off the page — in her
+  words, "USA diving is redoing things and the AAU meets [don't] do what USA
+  does", so a fixed ladder would only confuse families. The Path component and
+  its copy are kept, unrendered — see the note on `path` in `lib/content.ts`.
 
 ## Image credits
 
-`skyline-board.jpg` is the club's own photo. The other two are CC0 / public
-domain (no attribution required); sources kept for the record:
+`skyline-board.jpg`, the gallery photos, and the logo in `og-logo.jpg` are the
+club's own. The other two are CC0 / public domain (no attribution required);
+sources kept for the record:
 
+- `public/images/og-logo.jpg` — **the club's own logo**, sent by Laura
+  2026-09-18 as the link-preview (OG/share) image (`app/layout.tsx`). Not CC0.
+  Her file was a 932x517 screenshot with rounded black corners at the top, so
+  it was converted from its Apple wide-color profile to sRGB (`-profile` before
+  `-strip`, or the reds go dull), shaved 2px, given 26px rounded corners on all
+  four, and centered at native size (no upscaling) on a 1200x630 `#0a0a0a`
+  canvas, JPEG q85. A higher-res original from the club would sharpen it.
 - `public/images/skyline-board.jpg` — **the club's own photo**, shot by Laura
   Sanchez at Skyline Aquatic Center, sent 2026-08-21 and used with her
   permission. Not CC0 — do not reuse outside this site. Prepared with
@@ -158,16 +172,16 @@ domain (no attribution required); sources kept for the record:
 - `public/images/gallery/*.webp` — **the club's own photos**, sent by Laura
   2026-08-12 and shipped 2026-08-22 after she confirmed media-release coverage.
   Not CC0 — do not reuse outside this site. See "Photo slideshow" below.
-- `public/images/springboard.jpg` — "Crystal Clear Swimming Pool Water with Diving Board" (CC0), via Openverse / Flickr: https://live.staticflickr.com/502/18794504112_7bf6dca615_b.jpg — no longer on the page; still the OG/share image (`app/layout.tsx`).
+- `public/images/springboard.jpg` — "Crystal Clear Swimming Pool Water with Diving Board" (CC0), via Openverse / Flickr: https://live.staticflickr.com/502/18794504112_7bf6dca615_b.jpg — no longer used anywhere: off the page since 2026-08-22 (`6d9e80a`), replaced as the OG/share image by `og-logo.jpg` 2026-09-18. Kept on disk.
 - `public/images/underwater.jpg` — "swimming pool" underwater light (CC0), via Openverse / Flickr: https://live.staticflickr.com/2397/2140972884_c13023e9ef_b.jpg
 
 ### Photo slideshow
 
 `components/gallery.tsx` crossfades the photos in `gallery.photos`
-(`lib/content.ts`) on a two-second rotation, between the Join and Contact
-sections. `SLIDE_MS` and `FADE_MS` at the top of the component are the only
-knobs for pace. An empty `photos` array renders nothing, so the section is safe
-to ship dark.
+(`lib/content.ts`) on a two-second rotation, between the Reviews and Contact
+sections (Join moved above Reviews 2026-09-18). `SLIDE_MS` and `FADE_MS` at the
+top of the component are the only knobs for pace. An empty `photos` array
+renders nothing, so the section is safe to ship dark.
 
 **Photos of minors.** Nothing goes in here until Laura confirms media-release
 coverage for that photo or set — this repo is public, so a commit is permanent

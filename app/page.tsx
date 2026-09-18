@@ -6,7 +6,6 @@ import { About } from "@/components/about";
 import { Programs } from "@/components/programs";
 import { Coach } from "@/components/coach";
 import { Location } from "@/components/location";
-import { Path } from "@/components/path";
 import { PoolBand } from "@/components/pool-band";
 import { Reviews } from "@/components/reviews";
 import { Join } from "@/components/join";
@@ -25,11 +24,14 @@ export default function Home() {
         <About />
         <Programs />
         <Coach />
-        <Path />
+        {/* The Path ("From first dive to Nationals") was here — off the page
+            at Laura's request, 2026-09-18. See the note on `path` in
+            lib/content.ts before restoring. */}
         <Location />
         <PoolBand />
-        <Reviews />
+        {/* Join sits above Reviews at Laura's request, 2026-09-18. */}
         <Join />
+        <Reviews />
         <Gallery />
         <Contact />
       </main>

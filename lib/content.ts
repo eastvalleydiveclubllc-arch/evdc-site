@@ -119,7 +119,8 @@ export const programs = {
 
 // Coach order is Laura's explicit instruction (2026-08-12):
 // Laura, Kayla, Amanda, Kainoa, Kendall, Rocky.
-// Kainoa's title is still unconfirmed; an empty role renders without a kicker.
+// Kainoa's title is "Coach" per Laura (2026-09-18). An empty role still
+// renders without a kicker, should a future coach arrive without one.
 // Bios are the coaches' own words, lightly copyedited for typos only.
 export const coach = {
   eyebrow: "Coaching",
@@ -158,7 +159,7 @@ export const coach = {
     },
     {
       name: "Kainoa Sauls",
-      role: "",
+      role: "Coach",
       bio: [
         "I was a competitive diver for 12 years, during which I had the honor of being coached by several Olympians, including Michele Mitchell, Hongping Lee, and Rafa Quintero, as well as Olympic team coaches such as Dwight Dumais, Omar Ojeda, and John Winfield. Under their tutelage, I won regional titles and competed at the national and elite levels from the age of 10 through 18.",
         "Later, I was recruited by Hongping Lee to dive at the University of Southern California before medically retiring from the sport due to back injuries.",
@@ -197,6 +198,11 @@ export const location = {
   ],
 } as const;
 
+// NOT RENDERED since 2026-09-18. Laura asked for it off the page: "USA diving
+// is redoing things and the AAU meets [don't] do what USA does." A fixed
+// Regionals → Zones → Nationals ladder would only confuse families. Kept
+// rather than deleted; restore = re-add the import + <Path /> in
+// app/page.tsx (a comment marks the spot).
 export const path = {
   eyebrow: "The Path",
   title: "From first dive\nto Nationals.",
@@ -236,7 +242,8 @@ export const reviews = {
   title: "What families say.",
   sub: "Straight from EVDC families and alumni. Every review is read by a coach before it appears here.",
   // Parents' and alumni's own words, from Laura's 2026-08-28 batch out of
-  // Netlify Forms. Copyedited for typos only. See README "Publishing a review".
+  // Netlify Forms, plus later entries (each dated in a comment above it).
+  // Copyedited for typos only. See README "Publishing a review".
   quotes: [
     {
       quote:
@@ -283,6 +290,13 @@ export const reviews = {
       quote:
         "We love EVDC!! So happy we found them! The coaches are amazing!",
       name: "Hanna Little",
+    },
+    // Submitted 2026-09-03; Laura sent a screenshot of it from the Forms tab
+    // on 2026-09-18. Verbatim — nothing needed a typo fix.
+    {
+      quote:
+        "We love EVDC! My daughter decided to make the switch to diving after years of intense competitive gymnastics resulting in chronic back injuries. Our daughter was feeling a bit lost during the change but I truly believe it has been the upbeat and safe/supportive coaching environment that has helped her to regain a positive mindset and find confidence in a new sport that she has grown to love! My daughter started in late October 2024 and finished out her 2026 Dive season with success at USA Zone and AAU National Championships. The growth has been so fun to watch and it is truly the Coaches and Team at EVDC that has made this possible for our daughter! We would highly recommend EVDC!",
+      name: "Angie Patterson",
     },
   ] as { quote: string; name: string; detail?: string }[],
   form: {

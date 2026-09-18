@@ -2,7 +2,7 @@ import { coach } from "@/lib/content";
 
 export function Coach() {
   // Display order is Laura's and must not change. A coach whose bio hasn't
-  // arrived yet (Kainoa) still gets their card, with a placeholder line.
+  // arrived yet still gets their card, with a placeholder line.
   const roster = coach.coaches;
 
   return (

@@ -71,7 +71,10 @@ export function Reviews() {
   });
 
   return (
-    <section id="reviews" className="relative bg-charcoal py-28 sm:py-40">
+    // bg-ink, not charcoal: since 2026-09-18 this section sits between Join
+    // (paper) and Gallery (charcoal), and charcoal-on-charcoal would have
+    // merged the two into one block.
+    <section id="reviews" className="relative bg-ink py-28 sm:py-40">
       <div className="mx-auto max-w-7xl px-6 sm:px-10">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
           <div>
