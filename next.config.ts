@@ -8,8 +8,9 @@ const nextConfig: NextConfig = {
   // no compute credits burned against the plan's monthly allowance.
   output: "export",
 
-  // Required by `output: "export"`. The only image is an SVG wordmark, which
-  // the optimizer passes through untouched regardless.
+  // Required by `output: "export"`. Images ship as prepared files
+  // (PNG/JPEG/WebP, sized by hand — see README "Image credits"), not through
+  // the optimizer.
   images: { unoptimized: true },
 };
 

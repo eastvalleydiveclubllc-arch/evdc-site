@@ -115,7 +115,9 @@ some content is deliberately unfinished and some is unverified:
   ever coming to a trial class. Don't point it back at JackRabbit. A separate
   outlined **"Login"** button beside it opens the JackRabbit parent portal for
   existing families (2026-09-09) — login, never registration.
-- `public/logo.svg` is a stand-in, not the club's actual logo.
+- The nav logo is the club's real logo since 2026-09-18
+  (`public/images/evdc-logo.png`, see Image credits). `public/logo.svg` was
+  the April stand-in; kept on disk, no longer used.
 - The About body, the three About stats, and the four program names are
   Laura's own words (2026-08-21). Her prose took three small copyedits
   (parallelism, one Oxford comma, one sentence fragment) and the program
@@ -152,9 +154,9 @@ some content is deliberately unfinished and some is unverified:
 
 ## Image credits
 
-`skyline-board.jpg`, the gallery photos, and the logo in `og-logo.jpg` are the
-club's own. The other two are CC0 / public domain (no attribution required);
-sources kept for the record:
+`skyline-board.jpg`, the gallery photos, and the logos in `og-logo.jpg` and
+`evdc-logo.png` are the club's own. The other two are CC0 / public domain (no
+attribution required); sources kept for the record:
 
 - `public/images/og-logo.jpg` — **the club's own logo**, sent by Laura
   2026-09-18 as the link-preview (OG/share) image (`app/layout.tsx`). Not CC0.
@@ -163,6 +165,14 @@ sources kept for the record:
   `-strip`, or the reds go dull), shaved 2px, given 26px rounded corners on all
   four, and centered at native size (no upscaling) on a 1200x630 `#0a0a0a`
   canvas, JPEG q85. A higher-res original from the club would sharpen it.
+- `public/images/evdc-logo.png` — **the club's own logo** (nav), from
+  `IMG_1399`, one of three transparent PNGs Laura sent 2026-09-18 (3500x2107;
+  grey letters and red diver). Her other two: red letters/grey diver
+  (3500x2107), and black letters (3000x1806), which vanish on the dark nav.
+  Trimmed to its content (1581x1025), `-strip`, resized to 144px tall (4x the
+  `h-9` display height). Not CC0. Her fourth file was a 502x312 photo of a
+  red/black version of the mark (no club-name bar) — lower-res than the banner
+  logo already used for `og-logo.jpg`, which stays.
 - `public/images/skyline-board.jpg` — **the club's own photo**, shot by Laura
   Sanchez at Skyline Aquatic Center, sent 2026-08-21 and used with her
   permission. Not CC0 — do not reuse outside this site. Prepared with

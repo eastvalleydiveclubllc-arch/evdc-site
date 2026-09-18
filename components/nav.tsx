@@ -33,11 +33,15 @@ export function Nav() {
     >
       <nav className="mx-auto max-w-7xl px-6 sm:px-10 h-16 flex items-center justify-between">
         <a href="#top" aria-label={site.name} className="flex items-center gap-3">
+          {/* The club's real logo (Laura, 2026-09-18) — the grey-letters /
+              red-diver version, which reads on the dark nav. Her
+              black-letters version disappears on it. The old stand-in
+              public/logo.svg is kept on disk, unused. */}
           <Image
-            src="/logo.svg"
+            src="/images/evdc-logo.png"
             alt={`${site.name} logo`}
-            width={120}
-            height={45}
+            width={222}
+            height={144}
             className="h-9 w-auto"
             priority
           />
