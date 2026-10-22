@@ -1,4 +1,4 @@
-import { site, PARENT_PORTAL_URL } from "@/lib/content";
+import { site, PARENT_PORTAL_URL, teamStore } from "@/lib/content";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -10,9 +10,13 @@ export function Footer() {
           <div className="mt-2 text-sm text-stone-500">{site.address}</div>
         </div>
 
-        <div className="flex items-center gap-6 text-sm text-stone-400">
+        {/* flex-wrap: on one line this row ran 38px past a 320px screen. */}
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-stone-400">
           <a href={PARENT_PORTAL_URL} target="_blank" rel="noreferrer" className="hover:text-bone transition-colors">
             Parent Portal
+          </a>
+          <a href={teamStore.href} target="_blank" rel="noreferrer" className="hover:text-bone transition-colors">
+            {teamStore.label}
           </a>
           <a href={site.instagram} target="_blank" rel="noreferrer" className="hover:text-bone transition-colors">
             Instagram

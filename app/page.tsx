@@ -9,7 +9,6 @@ import { Location } from "@/components/location";
 import { PoolBand } from "@/components/pool-band";
 import { Reviews } from "@/components/reviews";
 import { Join } from "@/components/join";
-import { Gallery } from "@/components/gallery";
 import { Contact } from "@/components/contact";
 import { Footer } from "@/components/footer";
 
@@ -35,7 +34,10 @@ export default function Home() {
         <PoolBand />
         <Location />
         <Reviews />
-        <Gallery />
+        {/* The photos were here. They moved to their own tab and page,
+            /photos (Kayla's idea, with Laura's OK, 2026-09-18; built
+            2026-10-21). The old slideshow, components/gallery.tsx, is kept
+            on disk, unrendered. */}
         <Contact />
       </main>
       <Footer />

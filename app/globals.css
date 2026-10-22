@@ -25,6 +25,17 @@
 html {
   scroll-behavior: smooth;
   background: var(--color-ink);
+  /* Below 1024px the nav has a second row (40px). Without this, an in-page
+     jump (Free trial → #contact, See Programs → #programs) leaves only 7px
+     between the nav and the section's label, instead of the 47px it had
+     before that row. */
+  scroll-padding-top: 2.5rem;
+}
+
+@media (min-width: 64rem) {
+  html {
+    scroll-padding-top: 0;
+  }
 }
 
 body {

@@ -2,6 +2,7 @@ import { contact, site } from "@/lib/content";
 
 export function Contact() {
   const mailto = `mailto:${site.email}?subject=${encodeURIComponent(contact.emailSubject)}`;
+  const [emailUser, emailDomain] = site.email.split("@");
 
   return (
     <section id="contact" className="relative bg-ink py-28 sm:py-40">
@@ -40,8 +41,12 @@ export function Contact() {
           </a>
         </div>
 
+        {/* <wbr> lets the address break after the "@" on a 320px screen,
+            where the spaced-out capitals run 12px wider than the screen. It
+            adds no character, so a copied address stays clean. */}
         <div className="mt-12 text-xs uppercase tracking-[0.22em] text-stone-500">
-          {site.email} · {site.phone}
+          {emailUser}@<wbr />
+          {emailDomain} · {site.phone}
         </div>
       </div>
     </section>

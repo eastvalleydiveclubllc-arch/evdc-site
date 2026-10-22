@@ -44,9 +44,9 @@ listed in `IMAGE_SLOTS.md`.
 
 `robots.txt` and `sitemap.xml` are generated at build time from
 `app/robots.ts` and `app/sitemap.ts` (added 2026-09-09). The sitemap lists the
-homepage only; `/coach-publish/` is noindex and is deliberately neither listed
-nor disallowed. All three share the origin in `lib/site-url.ts`, which Netlify
-fills from its `URL` build variable.
+homepage and, since 2026-10-21, `/photos`; `/coach-publish/` is noindex and is
+deliberately neither listed nor disallowed. All three share the origin in
+`lib/site-url.ts`, which Netlify fills from its `URL` build variable.
 
 ### Parent reviews
 
@@ -148,12 +148,33 @@ some content is deliberately unfinished and some is unverified:
   second ask that day) right under the Coaches, with the PoolBand photo strip
   moved along with it to sit between Join (paper) and Location (bone) so the
   two light sections don't merge; Reviews switched `bg-charcoal` → `bg-ink`
-  so it doesn't run into the charcoal Gallery below it; Angie Patterson's
+  so it doesn't run into the charcoal Gallery below it (switched back
+  2026-10-21, see the next item); Angie Patterson's
   09-03 review added; and the Path section ("From first dive to Nationals",
   Regionals → Zones → Nationals) is off the page — in her
   words, "USA diving is redoing things and the AAU meets [don't] do what USA
   does", so a fixed ladder would only confuse families. The Path component and
   its copy are kept, unrendered — see the note on `path` in `lib/content.ts`.
+- 2026-10-21: a **Team Store** button in the nav (Laura's ask, same day)
+  opens the club's itemorder shop in a new tab (`teamStore` in
+  `lib/content.ts`); the footer links to it too. It's a red-outlined button
+  with a bag icon rather than a plain tab, so it stands out (Nate's call); the
+  solid red stays Free trial's. And Kayla's idea from 2026-09-18, with Laura's
+  OK: the photos have their own **Photos** tab and page, `/photos`, instead of
+  sitting at the bottom of the home page (see "Photos page" below). With the
+  photos gone from the home page, Reviews is `bg-charcoal` again so it doesn't
+  merge into Contact (ink). The nav: from 1024px the seven tabs share one row
+  with the Team Store, Login and Free trial buttons; below that the tabs sit
+  in a second row under the logo. Phones show only Photos and the Team Store
+  button there, because before this phones had no tabs at all. Tablets show
+  all seven tabs there, with the Team Store button up beside Login. Two fixes
+  for 320px screens, where the page used to scroll sideways: the footer's
+  link row now wraps (on one line it ran 38px off the screen), and the email
+  under the Contact buttons can break after the "@" (its spaced-out capitals
+  ran 12px off). "Team Store" and "Photos" are their own words; the only new
+  copy is the Photos page's browser-tab title and search description. Its
+  heading, "On the boards.", is the old slideshow's, already on her sign-off
+  list.
 
 ## Image credits
 
@@ -184,25 +205,28 @@ attribution required); sources kept for the record:
   required — phone photos carry GPS.
 - `public/images/gallery/*.webp` — **the club's own photos**, sent by Laura
   2026-08-12 and shipped 2026-08-22 after she confirmed media-release coverage.
-  Not CC0 — do not reuse outside this site. See "Photo slideshow" below.
+  Not CC0 — do not reuse outside this site. See "Photos page" below.
 - `public/images/springboard.jpg` — "Crystal Clear Swimming Pool Water with Diving Board" (CC0), via Openverse / Flickr: https://live.staticflickr.com/502/18794504112_7bf6dca615_b.jpg — no longer used anywhere: off the page since 2026-08-22 (`6d9e80a`), replaced as the OG/share image by `og-logo.jpg` 2026-09-18. Kept on disk.
 - `public/images/underwater.jpg` — "swimming pool" underwater light (CC0), via Openverse / Flickr: https://live.staticflickr.com/2397/2140972884_c13023e9ef_b.jpg
 
-### Photo slideshow
+### Photos page
 
-`components/gallery.tsx` crossfades the photos in `gallery.photos`
-(`lib/content.ts`) on a two-second rotation, between the Reviews and Contact
-sections (it followed Join until Join moved up 2026-09-18). `SLIDE_MS` and
-`FADE_MS` at the top of the component are the only knobs for pace. An empty
-`photos` array renders nothing, so the section is safe to ship dark.
+`/photos` (`app/photos/page.tsx`) shows the photos in `gallery.photos`
+(`lib/content.ts`) as a grid (`components/photo-grid.tsx`). It's one column on
+phones and two from 640px, with every tile 3:2. With an odd number of photos
+the first one spans both columns, so the last row is never a lone photo. The
+page ends with the Contact section, so the nav's Free trial button works there
+too. Until 2026-10-21 the photos were a two-second slideshow near the bottom of
+the home page. That slideshow, `components/gallery.tsx`, is kept on disk,
+unrendered.
 
 **Photos of minors.** Nothing goes in here until Laura confirms media-release
 coverage for that photo or set — this repo is public, so a commit is permanent
 and cannot be scrubbed without her (she owns the repo). Alt text describes
 action and setting only and never names a diver.
 
-**Adding a photo.** Pre-crop to 3:2 so it matches the frame, strip EXIF, and
-encode WebP:
+**Adding a photo.** Pre-crop to 3:2 so it matches the grid tiles, strip EXIF,
+and encode WebP:
 
 ```
 magick <src> -auto-orient -strip \
@@ -221,9 +245,11 @@ are both mandatory: iPhone photos arrive rotated by EXIF and carry GPS.
 rather than faking resolution.
 
 WebP at q72 is roughly half the bytes of the equivalent JPEG and is visually
-indistinguishable at 1:1. Keep the whole set under ~1.5 MB — every slide
-downloads when the section renders. The current ten total 1.2 MB.
+indistinguishable at 1:1. Keep the whole set under ~1.5 MB. Only the first two
+photos load eagerly, but browsers fetch lazy images about a screen and a half
+before they scroll in, so on a laptop all ten load as the page opens (measured
+in Chrome at 1440px). The current ten total 1.25 MB, ~125 KB each.
 
 Then add an entry to `gallery.photos` with `src` and `alt`. Filenames are
 numbered in display order; the order is deliberate (alternating scale, venue
-and brightness so each crossfade reads as a change).
+and brightness — set for the slideshow, and it reads the same side by side).

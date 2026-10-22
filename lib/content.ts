@@ -21,6 +21,13 @@ export const freeTrial = { label: "Free trial", href: "#contact" } as const;
 // registration — new families go through the free trial first.
 export const portalLogin = { label: "Login", href: PARENT_PORTAL_URL } as const;
 
+// The club's merch store (Laura, 2026-10-21: "add a team store tab to the top
+// of the website"). Hosted by itemorder, not us — the nav button and the
+// footer link open it in a new tab, like the JackRabbit links.
+export const TEAM_STORE_URL =
+  "https://eastvalleydiveclub.itemorder.com/shop/home/";
+export const teamStore = { label: "Team Store", href: TEAM_STORE_URL } as const;
+
 export const site = {
   name: "East Valley Dive Club",
   shortName: "EVDC",
@@ -366,7 +373,7 @@ export const contact = {
   emailSubject: "Free trial class",
 } as const;
 
-/** One slide in the photo slideshow. */
+/** One photo on the Photos page. */
 export type GalleryPhoto = {
   src: string;
   /**
@@ -382,14 +389,18 @@ export type GalleryPhoto = {
 // shipped — the standing rule is that no photo of a diver goes up without it.
 // Order is deliberate, not chronological; see README.
 //
+// They render on their own page, /photos (components/photo-grid.tsx) — off the
+// home page since 2026-10-21. Kayla's idea, with Laura's OK; on the home page
+// "they are so far down at the bottom" (Laura, 2026-09-18).
+//
 // `eyebrow` and `title` are written here, not by Laura — on the ask-Laura list
 // alongside the rest of the 2026-08-21 round.
 export const gallery = {
   eyebrow: "Photos",
   title: "On the boards.",
   label: "Club photos",
-  // Pre-cropped to 3:2 to match the frame, so `focus` is unused today — it is
-  // here for any photo added later that is not already 3:2.
+  // Pre-cropped to 3:2 to match the grid tiles, so `focus` is unused today — it
+  // is here for any photo added later that is not already 3:2.
   photos: [
     {
       src: "/images/gallery/01-sunset-poolside.webp",

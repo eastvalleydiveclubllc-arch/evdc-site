@@ -71,10 +71,11 @@ export function Reviews() {
   });
 
   return (
-    // bg-ink, not charcoal: since 2026-09-18 this section sits directly above
-    // Gallery (charcoal), and charcoal-on-charcoal would have merged the two
-    // into one block.
-    <section id="reviews" className="relative bg-ink py-28 sm:py-40">
+    // bg-charcoal, not ink: this section sits directly above Contact (ink),
+    // and ink-on-ink would merge the two into one block. It was ink from
+    // 2026-09-18 to 2026-10-21, while the charcoal photo slideshow sat between
+    // the two; the photos now have their own page, /photos.
+    <section id="reviews" className="relative bg-charcoal py-28 sm:py-40">
       <div className="mx-auto max-w-7xl px-6 sm:px-10">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
           <div>

@@ -7,6 +7,11 @@ import { gallery } from "@/lib/content";
 /**
  * Photo slideshow — Laura's ask, 2026-08-22.
  *
+ * NOT RENDERED since 2026-10-21: the photos moved off the home page to their
+ * own tab, /photos, as a grid (components/photo-grid.tsx). Kept in case the
+ * slideshow comes back: import it and place <Gallery /> where it should show.
+ * It renders as a charcoal section, so check the backgrounds on either side.
+ *
  * Every slide sits in the DOM at once and crossfades on opacity. At a two
  * second pace there is no room to fetch the next photo on demand without a
  * flash, which is why the per-photo weight budget is tight (see README).
