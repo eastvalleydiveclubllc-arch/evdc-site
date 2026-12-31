@@ -381,6 +381,13 @@ export type GalleryPhoto = {
    * for photos of minors, set 2026-08-12.
    */
   alt: string;
+  /**
+   * Pixel width of the file when it is under 1400. Every photo at least 800
+   * wide also has a "-800" copy beside it, which phones load (README).
+   */
+  width?: number;
+  /** Too wide to crop to 3:2 without losing people: gets a full row, uncropped. */
+  wide?: boolean;
   /** CSS object-position for the 3:2 crop. Omit for "center". */
   focus?: string;
 };
@@ -407,40 +414,173 @@ export const gallery = {
       alt: "The team sitting along the edge of the pool under a burning orange sky, the color reflected across the water.",
     },
     {
+      src: "/images/gallery/11-three-flags-board.webp",
+      alt: "Three divers standing on a springboard over the pool, holding up Richmond, Little Rock and St. Bonaventure flags.",
+    },
+    {
+      src: "/images/gallery/12-national-team-six.webp",
+      alt: "Five divers and a coach in national team shirts beside an indoor competition pool.",
+    },
+    {
+      src: "/images/gallery/13-five-medals.webp",
+      alt: "Five divers in club shirts, medals around their necks, beside an indoor pool.",
+    },
+    {
+      src: "/images/gallery/14-seven-red-shirts.webp",
+      alt: "Seven divers in red club shirts lined up one behind another on the pool deck, springboards behind them.",
+    },
+    {
+      src: "/images/gallery/15-college-signing-table.webp",
+      alt: "Divers seated along a poolside signing table draped with college flags, the springboards behind them.",
+      wide: true,
+    },
+    {
+      src: "/images/gallery/16-college-flags-board.webp",
+      alt: "Four divers standing along a springboard, holding up college flags under big white clouds.",
+    },
+    {
+      src: "/images/gallery/17-piggyback-tower.webp",
+      alt: "Four divers giving four teammates piggyback rides beneath a concrete diving tower.",
+    },
+    {
       src: "/images/gallery/02-lineup-bright-suits.webp",
       alt: "Divers lined up along the pool deck in bright competition suits.",
     },
     {
+      src: "/images/gallery/18-junior-nationals.webp",
+      alt: "Two divers and a coach in national team shirts at the 2026 Junior National Championships.",
+    },
+    {
+      src: "/images/gallery/19-saguaro.webp",
+      alt: "The team in matching grey shirts, posed in three rows beside a tall saguaro.",
+    },
+    {
+      src: "/images/gallery/20-six-indoor.webp",
+      alt: "Six divers in matching patterned suits, arms around each other beside an indoor pool.",
+    },
+    {
+      src: "/images/gallery/21-red-shirts-medals.webp",
+      alt: "Five divers in red club shirts wearing medals beside an outdoor pool.",
+    },
+    {
+      src: "/images/gallery/22-rec-class-board.webp",
+      alt: "Ten young divers standing in a row along a springboard over the pool.",
+    },
+    {
       src: "/images/gallery/03-group-selfie.webp",
       alt: "Divers crowded into a group selfie on the pool deck, mid-laugh.",
+      width: 1175,
+    },
+    {
+      src: "/images/gallery/23-ten-poolside.webp",
+      alt: "Ten divers in a row at the edge of an outdoor pool on a bright day.",
+    },
+    {
+      src: "/images/gallery/24-bucket-hats.webp",
+      alt: "Four young divers in white club bucket hats and national team shirts, arms around each other by the pool.",
+    },
+    {
+      src: "/images/gallery/25-west-championship.webp",
+      alt: "Four divers in team suits on the deck at an indoor championship meet.",
+    },
+    {
+      src: "/images/gallery/26-byu-signing.webp",
+      alt: "Teammates gathered around a table decorated for a BYU college signing.",
+    },
+    {
+      src: "/images/gallery/27-twelve-red-shirts.webp",
+      alt: "Twelve divers in red club shirts on the pool deck at a meet, a diver on the board behind them.",
     },
     {
       src: "/images/gallery/04-deck-tower-flags.webp",
       alt: "The team and a coach on the deck at a meet, banners strung behind them and a diving tower beyond.",
     },
     {
+      src: "/images/gallery/28-nine-suits.webp",
+      alt: "Nine divers in team suits lined up in front of an indoor diving well.",
+    },
+    {
+      src: "/images/gallery/29-team-on-boards.webp",
+      alt: "The team standing and sitting along two springboards, some with their feet dangling over the water.",
+    },
+    {
+      src: "/images/gallery/30-red-shirts-indoor.webp",
+      alt: "Divers in red club shirts with two coaches on an indoor pool deck, diving platforms behind them.",
+    },
+    {
       src: "/images/gallery/05-full-team-indoor.webp",
       alt: "The club in team shirts at an indoor aquatic center, diving platforms behind them.",
     },
     {
+      src: "/images/gallery/31-eleven-suits.webp",
+      alt: "Eleven divers in matching team suits lined up beside an outdoor pool.",
+    },
+    {
+      src: "/images/gallery/32-white-shirts-deck.webp",
+      alt: "Divers and coaches in white club shirts lined up on the deck of an outdoor pool.",
+    },
+    {
+      src: "/images/gallery/33-five-club-shirts.webp",
+      alt: "Five divers in club shirts, arms around each other beside an indoor diving well.",
+    },
+    {
       src: "/images/gallery/06-three-divers-poolside.webp",
       alt: "Two divers in team suits poolside with a younger club member between them.",
+      width: 1131,
+    },
+    {
+      src: "/images/gallery/34-bonnies-signing.webp",
+      alt: "Teammates crowded around a college signing table with pennants and a St. Bonaventure flag.",
     },
     {
       src: "/images/gallery/07-team-tower.webp",
       alt: "Divers in team suits on the deck at an outdoor meet, a diving tower rising behind.",
     },
     {
+      src: "/images/gallery/35-four-by-tower.webp",
+      alt: "Four people in club shirts beside an outdoor pool, a diving tower behind them.",
+    },
+    {
+      src: "/images/gallery/36-piggyback-line.webp",
+      alt: "A long line of divers giving teammates piggyback rides on the pool deck.",
+    },
+    {
+      src: "/images/gallery/37-suits-indoor.webp",
+      alt: "A line of divers in black team suits on an indoor pool deck.",
+    },
+    {
       src: "/images/gallery/08-away-meet-deck.webp",
       alt: "The team in club shirts poolside at an away meet.",
     },
     {
+      src: "/images/gallery/38-team-pool-edge.webp",
+      alt: "The team in two rows at the edge of an outdoor pool, springboards behind them.",
+    },
+    {
+      src: "/images/gallery/39-four-grey-shirts.webp",
+      alt: "Four divers in grey national team shirts at an outdoor meet.",
+    },
+    {
+      src: "/images/gallery/40-evdc-shirts-pool.webp",
+      alt: "The team gathered on a sunny pool deck, some in club shirts and some in suits.",
+    },
+    {
       src: "/images/gallery/09-team-towels-deck.webp",
       alt: "Divers in team suits with towels over their shoulders, poolside at an outdoor meet.",
+      width: 966,
+    },
+    {
+      src: "/images/gallery/41-team-park.webp",
+      alt: "The team in black club shirts on the grass at a park under a bright sky.",
+    },
+    {
+      src: "/images/gallery/42-team-arm-in-arm.webp",
+      alt: "The team standing arm in arm at the edge of the pool, long shadows stretching toward the camera.",
     },
     {
       src: "/images/gallery/10-towels-blue-sky.webp",
       alt: "Four divers on the board deck with towels around their shoulders under a clear sky.",
+      width: 603,
     },
   ] as GalleryPhoto[],
 } as const;

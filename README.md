@@ -204,7 +204,9 @@ attribution required); sources kept for the record:
   the source was a portrait iPhone HEIC (EXIF orientation 6), and `-strip` is
   required — phone photos carry GPS.
 - `public/images/gallery/*.webp` — **the club's own photos**, sent by Laura
-  2026-08-12 and shipped 2026-08-22 after she confirmed media-release coverage.
+  2026-08-12 and shipped 2026-08-22 after she confirmed media-release coverage;
+  `11-` to `42-` came from her 2026-12-30 (`29-` and `42-` were lightened a
+  little, both shot into the sun).
   Not CC0 — do not reuse outside this site. See "Photos page" below.
 - `public/images/springboard.jpg` — "Crystal Clear Swimming Pool Water with Diving Board" (CC0), via Openverse / Flickr: https://live.staticflickr.com/502/18794504112_7bf6dca615_b.jpg — no longer used anywhere: off the page since 2026-08-22 (`6d9e80a`), replaced as the OG/share image by `og-logo.jpg` 2026-09-18. Kept on disk.
 - `public/images/underwater.jpg` — "swimming pool" underwater light (CC0), via Openverse / Flickr: https://live.staticflickr.com/2397/2140972884_c13023e9ef_b.jpg
@@ -229,14 +231,21 @@ action and setting only and never names a diver.
 and encode WebP:
 
 ```
-magick <src> -auto-orient -strip \
+magick <src> -auto-orient \
+  -profile "/System/Library/ColorSync/Profiles/sRGB Profile.icc" -strip \
   -set option:cw '%[fx: min(w, h*3/2) ]' \
   -set option:ch '%[fx: min(h, w*2/3) ]' \
   -set option:oy '%[fx: round( (h - min(h, w*2/3)) * <PCT>/100 ) ]' \
   -set option:ox '%[fx: round( (w - min(w, h*3/2))/2 ) ]' \
   -crop '%[cw]x%[ch]+%[ox]+%[oy]' +repage \
-  -resize '1400x933>' -quality 72 public/images/gallery/NN-name.webp
+  -resize '1400x933>' -quality 72 -write public/images/gallery/NN-name.webp \
+  -resize 800x -quality 72 public/images/gallery/NN-name-800.webp
 ```
+
+The `-800` copy is what phones load; the grid expects one for every photo at
+least 800px wide. If the full file is under 1400px wide, set `width` on its
+entry. `-profile` before `-strip` keeps iPhone reds from going dull. A group
+too wide for 3:2 can skip the crop and set `wide: true` (a full row to itself).
 
 `<PCT>` slides the 3:2 window vertically (50 = centred, 70 = lower — use it to
 keep heads and feet in frame on tall shots). `-auto-orient` first and `-strip`
@@ -245,11 +254,11 @@ are both mandatory: iPhone photos arrive rotated by EXIF and carry GPS.
 rather than faking resolution.
 
 WebP at q72 is roughly half the bytes of the equivalent JPEG and is visually
-indistinguishable at 1:1. Keep the whole set under ~1.5 MB. Only the first two
-photos load eagerly, but browsers fetch lazy images about a screen and a half
-before they scroll in, so on a laptop all ten load as the page opens (measured
-in Chrome at 1440px). The current ten total 1.25 MB, ~125 KB each.
+indistinguishable at 1:1. The set is 42 photos since 2026-12-30: 2.5 MB of
+`-800` copies and 6 MB of full files. Only the first two load eagerly; the rest
+load as they near the screen, so a visit starts with a handful. Tapping a photo
+opens the full file with previous/next.
 
-Then add an entry to `gallery.photos` with `src` and `alt`. Filenames are
-numbered in display order; the order is deliberate (alternating scale, venue
+Then add an entry to `gallery.photos` with `src` and `alt`. The array
+sets the display order (file numbers no longer do); the order is deliberate (alternating scale, venue
 and brightness — set for the slideshow, and it reads the same side by side).
